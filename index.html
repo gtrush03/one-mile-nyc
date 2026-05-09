@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>One Mile NYC :: we&apos;re running a mile next morning</title>
+<meta name="description" content="A community one-mile run in New York City. Confirm your location, grab the Jelly group chat link, show up.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<meta property="og:title" content="One Mile NYC">
+<meta property="og:description" content="One mile. NYC. Next morning. Confirm location, grab the chat, show up.">
+<meta property="og:image" content="/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/assets/hero.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg0:#fafaf7; --bg1:#ffffff; --bg2:#f3f3ee;
+  --ink0:#0a0a0a; --ink1:#2e2e2e; --ink-mute:#767675;
+  --line:#d6d6d3; --line-strong:#b2b2b0;
+  --accent:#ff4500; --accent-soft:#fcb294;
+  --display:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;
+  --body:'Inter',ui-sans-serif,system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg0); color:var(--ink0);
+  font-family:var(--mono); font-size:14px; line-height:1.55;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 39px,var(--line) 39px 40px),
+    repeating-linear-gradient(90deg,transparent 0 39px,var(--line) 39px 40px);
+  padding:0 max(0px,env(safe-area-inset-left)) 0 max(0px,env(safe-area-inset-right));
+}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+a:hover{background:var(--accent);color:var(--bg0);text-decoration:none}
+::selection{background:var(--accent);color:var(--bg0)}
+
+/* ── BANNER (wiki edit-this-page) ────────────────────────────── */
+.wiki-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:10px 16px; background:var(--ink0); color:var(--bg0);
+  font-family:var(--mono); font-size:11px; letter-spacing:0.16em; text-transform:uppercase;
+  border-bottom:2px solid var(--accent);
+}
+.wiki-banner .left{display:flex;gap:14px;align-items:center}
+.wiki-banner .blink{animation:blink 1.4s steps(2,end) infinite;color:var(--accent)}
+.wiki-banner button{
+  font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+  background:var(--accent); color:var(--ink0); border:0; padding:6px 12px; cursor:pointer;
+  font-weight:700;
+}
+.wiki-banner button:hover{background:var(--bg0)}
+@keyframes blink{50%{opacity:0} }
+
+.top-marker{
+  padding:8px 16px; border-bottom:1px solid var(--ink0);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  font-size:11px; letter-spacing:0.16em; text-transform:uppercase;
+  background:var(--bg0);
+}
+
+/* ── HERO ────────────────────────────────────────────────────── */
+.hero{
+  padding:clamp(40px,6vw,80px) clamp(16px,4vw,32px);
+  border-bottom:2px solid var(--ink0); position:relative;
+}
+.hero .bracket{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:0.1em}
+.hero h1{
+  font-family:var(--display); font-weight:700;
+  font-size:clamp(48px,13vw,160px); line-height:0.9; letter-spacing:-0.045em;
+  margin:14px 0; text-transform:uppercase; word-break:break-word;
+}
+.hero h1 em{font-style:italic;color:var(--accent);font-weight:500}
+.hero h1 em::after{content:"_";animation:blink 1.4s steps(2,end) infinite;color:var(--accent);font-style:normal}
+.hero .sub{
+  font-family:var(--mono); font-size:14px; line-height:1.6;
+  max-width:62ch; color:var(--ink1);
+  padding:18px 18px 18px 22px; border:1px solid var(--ink0); background:var(--bg1);
+  margin-top:28px; position:relative;
+}
+.hero .sub::before{content:"$ cat README.md";display:block;color:var(--accent);margin-bottom:10px;font-size:11px;opacity:.7}
+.hero .sub strong{color:var(--ink0);font-weight:600}
+
+.marquee{overflow:hidden;white-space:nowrap;padding:14px 0;
+  border-top:2px solid var(--ink0);border-bottom:2px solid var(--ink0);
+  background:var(--accent);color:var(--ink0);
+  font-family:var(--mono);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;font-size:13px}
+.marquee-track{display:inline-block;animation:scroll 28s linear infinite;padding-left:100%}
+@keyframes scroll{to{transform:translateX(-100%)} }
+.marquee span{padding:0 24px}
+
+.ctas{padding:clamp(24px,4vw,40px) clamp(16px,4vw,32px);
+  border-bottom:2px solid var(--ink0); display:flex;flex-wrap:wrap;gap:14px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:52px; padding:0 24px;
+  font-family:var(--mono); font-size:13px; font-weight:700;
+  letter-spacing:0.08em; text-transform:uppercase;
+  border:2px solid var(--ink0); background:var(--bg0); color:var(--ink0);
+  text-decoration:none; cursor:pointer; transition:all .1s ease;
+}
+.btn:hover{background:var(--accent);color:var(--bg0);border-color:var(--accent);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink0)}
+.btn-primary{background:var(--accent);color:var(--ink0);border-color:var(--ink0)}
+.btn-primary:hover{background:var(--bg0);color:var(--accent);border-color:var(--ink0)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;background:var(--bg2)}
+
+/* ── STACK BLOCKS ─────────────────────────────────────────────── */
+.stack-block{padding:clamp(40px,6vw,80px) clamp(16px,4vw,32px);
+  border-bottom:2px solid var(--ink0)}
+.stack-block .label{font-family:var(--mono);font-size:11px;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:block}
+.stack-block h2{font-family:var(--display);font-weight:700;
+  font-size:clamp(30px,5.5vw,52px); line-height:1.0; letter-spacing:-0.025em;text-transform:uppercase}
+.stack-block h2 em{font-style:italic;color:var(--accent);font-weight:500}
+.stack-block p{color:var(--ink1);margin-top:18px;max-width:62ch;font-size:15px;line-height:1.6}
+.stack-block p.tight{margin-top:8px}
+
+.image-stack img{display:block;width:100%;height:clamp(240px,40vw,480px);
+  object-fit:cover; filter:contrast(1.08) saturate(1.15);}
+.image-stack{border-bottom:2px solid var(--ink0)}
+
+/* ── PILLARS ─────────────────────────────────────────────────── */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;
+  border:2px solid var(--ink0)}
+.pillars .pillar{padding:28px 24px;border-right:2px solid var(--ink0);background:var(--bg1)}
+.pillars .pillar:last-child{border-right:0}
+.pillars .pillar .num{font-family:var(--mono);color:var(--accent);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;display:block;margin-bottom:12px}
+.pillars .pillar h3{font-family:var(--display);font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:-0.01em;line-height:1.05}
+.pillars .pillar p{margin-top:12px;color:var(--ink1);font-size:14px;line-height:1.55}
+@media(max-width:760px){.pillars{grid-template-columns:1fr}.pillars .pillar{border-right:0;border-bottom:2px solid var(--ink0)}.pillars .pillar:last-child{border-bottom:0} }
+
+/* ── WIKI EDIT FIELDS ─────────────────────────────────────────── */
+.wiki-grid{margin-top:40px;border:2px solid var(--ink0);background:var(--bg1)}
+.wiki-row{display:grid;grid-template-columns:200px 1fr 100px;gap:0;border-bottom:1px solid var(--line-strong)}
+.wiki-row:last-child{border-bottom:0}
+.wiki-row .key{padding:18px 20px;font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink0);border-right:1px solid var(--line-strong);background:var(--bg2);font-weight:700;display:flex;align-items:center}
+.wiki-row .val{padding:14px 20px;font-family:var(--mono);font-size:14px;color:var(--ink1);display:flex;align-items:center;min-height:56px;word-break:break-word}
+.wiki-row .val.empty{color:var(--ink-mute);font-style:italic}
+.wiki-row .val a{color:var(--accent);text-decoration:underline}
+.wiki-row .val input{width:100%;background:var(--bg0);border:1px solid var(--line-strong);padding:8px 10px;font-family:var(--mono);font-size:14px;color:var(--ink0);outline:none}
+.wiki-row .val input:focus{border-color:var(--accent)}
+.wiki-row .act{padding:14px 16px;border-left:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;background:var(--bg2)}
+.wiki-row .act button{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;background:transparent;border:1px solid var(--ink0);color:var(--ink0);padding:7px 12px;cursor:pointer}
+.wiki-row .act button:hover{background:var(--accent);color:var(--ink0);border-color:var(--accent)}
+@media(max-width:760px){.wiki-row{grid-template-columns:1fr}.wiki-row .key{border-right:0;border-bottom:1px solid var(--line)}.wiki-row .act{border-left:0;border-top:1px solid var(--line)} }
+
+/* ── CONFIRM BOX ──────────────────────────────────────────────── */
+.confirm-card{margin-top:32px;border:2px solid var(--ink0);background:var(--bg1);padding:28px 24px}
+.confirm-card .step{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--line-strong)}
+.confirm-card .step:last-child{border-bottom:0}
+.confirm-card .step .pill{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;background:var(--ink0);color:var(--bg0);padding:6px 10px;flex-shrink:0;min-width:80px;text-align:center}
+.confirm-card .step .pill.ok{background:var(--accent);color:var(--ink0)}
+.confirm-card .step .pill.wait{background:var(--bg2);color:var(--ink-mute);border:1px solid var(--line-strong)}
+.confirm-card .step .pill.fail{background:#0a0a0a;color:#ff4500;border:1px solid #ff4500}
+.confirm-card .step .body{flex:1;min-width:0}
+.confirm-card .step .body strong{font-family:var(--mono);font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink0);display:block;margin-bottom:4px}
+.confirm-card .step .body span{font-family:var(--mono);font-size:13px;color:var(--ink1);line-height:1.55}
+.confirm-card .step .body .reveal{margin-top:10px}
+.confirm-card .step .body .reveal a{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:0.06em;color:var(--accent);background:var(--bg0);padding:6px 10px;border:1px solid var(--accent);text-decoration:none;display:inline-block;word-break:break-all}
+.confirm-card .step .body .reveal a:hover{background:var(--accent);color:var(--bg0)}
+.confirm-card .step .body .hint{font-family:var(--mono);font-size:11px;color:var(--ink-mute);margin-top:6px;letter-spacing:0.04em}
+.confirm-card .ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.confirm-card .ctrl button{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;background:var(--accent);color:var(--ink0);border:1px solid var(--ink0);padding:8px 12px;cursor:pointer}
+.confirm-card .ctrl button.ghost{background:transparent;color:var(--ink0)}
+.confirm-card .ctrl button:hover{background:var(--ink0);color:var(--accent);border-color:var(--ink0)}
+
+/* ── PASTE A JELLY ───────────────────────────────────────────── */
+.jelly-roll{margin-top:32px;border:2px solid var(--ink0);background:var(--bg1)}
+.jelly-roll .row{padding:18px 20px;border-bottom:1px solid var(--line-strong);display:grid;grid-template-columns:32px 1fr 80px;gap:14px;align-items:center}
+.jelly-roll .row:last-child{border-bottom:0}
+.jelly-roll .row .num{font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:700;letter-spacing:0.1em}
+.jelly-roll .row .lnk{font-family:var(--mono);font-size:13px;color:var(--ink0);overflow:hidden;text-overflow:ellipsis;word-break:break-all}
+.jelly-roll .row .lnk a{color:var(--accent);text-decoration:underline}
+.jelly-roll .row .when{font-family:var(--mono);font-size:11px;color:var(--ink-mute);text-align:right;letter-spacing:0.04em}
+.jelly-roll .empty{padding:24px 20px;font-family:var(--mono);font-size:13px;color:var(--ink-mute);font-style:italic;text-align:center}
+.jelly-add{display:grid;grid-template-columns:1fr 130px;gap:0;margin-top:20px;border:2px solid var(--ink0)}
+.jelly-add input{padding:14px 16px;font-family:var(--mono);font-size:14px;color:var(--ink0);background:var(--bg0);border:0;outline:none}
+.jelly-add input:focus{background:var(--accent-soft)}
+.jelly-add button{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;background:var(--accent);color:var(--ink0);border:0;border-left:2px solid var(--ink0);cursor:pointer}
+.jelly-add button:hover{background:var(--ink0);color:var(--accent)}
+@media(max-width:560px){.jelly-roll .row{grid-template-columns:24px 1fr;gap:8px}.jelly-roll .row .when{grid-column:2;text-align:left;margin-top:4px}.jelly-add{grid-template-columns:1fr}.jelly-add button{border-left:0;border-top:2px solid var(--ink0)} }
+
+/* ── PULL QUOTE ───────────────────────────────────────────────── */
+.pull-quote{padding:clamp(48px,8vw,96px) clamp(16px,4vw,32px);text-align:center;border-bottom:2px solid var(--ink0);background:var(--bg2)}
+.pull-quote blockquote{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(40px,8vw,88px);line-height:0.95;letter-spacing:-0.03em;color:var(--ink0);max-width:14ch;margin:0 auto}
+.pull-quote blockquote::before{content:"\201C";color:var(--accent);font-style:normal}
+.pull-quote blockquote::after{content:"\201D";color:var(--accent);font-style:normal}
+.pull-quote cite{display:block;margin-top:24px;font-family:var(--mono);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-mute);font-style:normal}
+
+/* ── EVENT FACTS ──────────────────────────────────────────────── */
+.event-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;border:2px solid var(--ink0)}
+.event-facts > div{padding:24px 20px;border-right:1px solid var(--line-strong);background:var(--bg1)}
+.event-facts > div:last-child{border-right:0}
+.event-facts dt{font-family:var(--mono);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.event-facts dd{font-family:var(--display);font-size:clamp(22px,3.2vw,32px);font-weight:700;letter-spacing:-0.01em;text-transform:uppercase;line-height:1.05}
+.event-facts dd small{display:block;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--ink-mute);letter-spacing:0.08em;margin-top:6px;text-transform:none}
+@media(max-width:760px){.event-facts{grid-template-columns:1fr}.event-facts > div{border-right:0;border-bottom:1px solid var(--line-strong)}.event-facts > div:last-child{border-bottom:0} }
+
+/* ── EDIT LOG ─────────────────────────────────────────────────── */
+.edit-log{margin-top:36px;border:1px solid var(--ink0);background:var(--bg1)}
+.edit-log h3{padding:14px 18px;font-family:var(--mono);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;border-bottom:1px solid var(--line-strong);background:var(--bg2);color:var(--ink0)}
+.edit-log ol{list-style:none;max-height:240px;overflow-y:auto}
+.edit-log li{padding:10px 18px;font-family:var(--mono);font-size:12px;color:var(--ink1);border-bottom:1px dashed var(--line);display:grid;grid-template-columns:130px 1fr;gap:12px}
+.edit-log li:last-child{border-bottom:0}
+.edit-log li time{color:var(--ink-mute);font-size:11px;letter-spacing:0.04em}
+.edit-log .no-edits{padding:18px;font-family:var(--mono);font-size:12px;color:var(--ink-mute);font-style:italic;text-align:center}
+
+/* ── ASCII ─────────────────────────────────────────────────────── */
+.ascii-art{font-family:var(--mono);font-size:11px;line-height:1.2;white-space:pre;
+  color:var(--accent);padding:22px;border:1px solid var(--ink0);background:var(--bg1);
+  overflow-x:auto;margin-top:28px}
+
+/* ── FOOTER ─────────────────────────────────────────────────────── */
+footer{padding:clamp(40px,5vw,64px) clamp(16px,4vw,32px) 96px;
+  display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
+  font-family:var(--mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--ink-mute)}
+footer .links{display:flex;gap:20px;flex-wrap:wrap}
+footer .links a{color:var(--ink-mute)}
+footer .last-edit{color:var(--ink-mute)}
+footer .last-edit b{color:var(--accent);font-weight:700}
+
+.hidden{display:none !important}
+
+@media(prefers-reduced-motion:no-preference){
+  .glitch{animation:glitch 7s steps(40,end) infinite}
+  @keyframes glitch{
+    0%,92%,100%{transform:translate(0,0);filter:none}
+    93%{transform:translate(2px,-1px);filter:hue-rotate(15deg)}
+    94%{transform:translate(-2px,1px);filter:hue-rotate(-15deg)}
+    95%{transform:translate(1px,2px);filter:hue-rotate(5deg)}
+    96%{transform:translate(0,0);filter:none}
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .marquee-track{animation:none;padding-left:0}
+  .blink{animation:none}
+  .hero h1 em::after{animation:none;opacity:.6}
+}
+</style>
+</head>
+<body>
+
+<div class="wiki-banner">
+  <div class="left">
+    <span><span class="blink">●</span>&nbsp;EDIT THIS PAGE</span>
+    <span class="hide-sm">/ ANYONE CAN UPDATE / EDITS LOGGED</span>
+  </div>
+  <button id="banner-edit-btn" type="button">// edit_mode</button>
+</div>
+
+<div class="top-marker">
+  <span>// ONE MILE NYC // wiki v0.1</span>
+  <span class="blink">ONE MILE · NYC · NEXT MORNING</span>
+</div>
+
+<section class="hero">
+  <span class="bracket">&lt;hero&gt;</span>
+  <h1 class="glitch">we're<br>running <em>one&nbsp;mile</em><br>together.</h1>
+  <span class="bracket">&lt;/hero&gt;</span>
+  <div class="sub">
+    <strong>show up. run a mile. that's it.</strong><br>
+    no bibs. no chip. no fee. one mile, outside, together, in new york city. bring whoever. walk it if you want — the point is the showing up. confirm you're in nyc, grab the jelly group chat link, meet us at the spot.
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>ONE MILE</span><span>·</span><span>NYC</span><span>·</span><span>NEXT MORNING</span><span>·</span><span>BYO PACE</span><span>·</span><span>1.00 MI</span><span>·</span><span>$0</span><span>·</span><span>JUST GO</span><span>·</span><span>HOSTED BY @IQRAM</span><span>·</span><span>ONE MILE</span><span>·</span><span>NYC</span><span>·</span><span>NEXT MORNING</span><span>·</span><span>BYO PACE</span><span>·</span><span>1.00 MI</span><span>·</span><span>$0</span><span>·</span><span>JUST GO</span><span>·</span>
+  </div>
+</div>
+
+<section class="ctas">
+  <a href="#confirm" class="btn btn-primary">&gt;&gt; I'm in NYC — let me in</a>
+  <a href="#chat" class="btn">&gt; Paste the group chat link</a>
+  <a href="#wiki" class="btn">&gt; Edit this page</a>
+</section>
+
+<section class="image-stack">
+  <img src="assets/hero.jpg" alt="Empty Manhattan avenue at sunrise with long shadows on the asphalt" loading="eager">
+</section>
+
+<!-- ───────────── 1. MANIFESTO ───────────── -->
+<section class="stack-block" id="manifesto">
+  <span class="label">// THE IDEA</span>
+  <h2>show up. run a <em>mile</em>. that's it.</h2>
+  <p>no bibs. no timing chip. no fee. one mile, outside, together, in new york city. bring whoever. walk it if you want. the point is the showing up.</p>
+  <p class="tight">we did one mile today in 1:66 (yeah, that's six minutes six). next morning we do it again — together this time.</p>
+</section>
+
+<!-- ───────────── 2. PILLARS ───────────── -->
+<section class="stack-block" id="how">
+  <span class="label">// HOW THIS WORKS</span>
+  <h2>three steps to <em>join</em>.</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <span class="num">[01] confirm nyc</span>
+      <h3>You're in the city.</h3>
+      <p>We check you're in the US, in New York City. Browser geolocation prompt. If you're not here, you can still cheer — but the chat is local-first.</p>
+    </div>
+    <div class="pillar">
+      <span class="num">[02] grab the chat</span>
+      <h3>Get the Jelly link.</h3>
+      <p>Once confirmed, the Jelly group chat link unlocks. Tap to join, say hi, post your pace, ask where to meet.</p>
+    </div>
+    <div class="pillar">
+      <span class="num">[03] show up &amp; run</span>
+      <h3>Next morning. NYC. One mile.</h3>
+      <p>Exact spot &amp; time pinned in the wiki below — anyone can edit it. We'll converge, run a mile, scatter back into the day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 3. CONFIRM + CHAT (interactive) ───────────── -->
+<section class="stack-block" id="confirm">
+  <span class="label">// STEP 01 — CONFIRM LOCATION</span>
+  <h2>are you in <em>nyc</em>?</h2>
+  <p>browser geolocation is the fastest check. tap below — your phone will ask. we don't store coords, just whether you're inside the five-borough box. you can also self-attest if you'd rather skip the prompt.</p>
+
+  <div class="confirm-card">
+    <div class="step" id="step-geo">
+      <div class="pill wait" id="step-geo-pill">PENDING</div>
+      <div class="body">
+        <strong>geolocation check</strong>
+        <span>we ping <code>navigator.geolocation</code> and confirm coords land inside NYC's bounding box (~40.49 to 40.92 N, -74.27 to -73.68 W). nothing stored.</span>
+        <div class="ctrl">
+          <button id="geo-btn" type="button">&gt;&gt; check my location</button>
+          <button id="self-attest-btn" class="ghost" type="button">&gt; i'm in nyc — trust me</button>
+        </div>
+      </div>
+    </div>
+    <div class="step" id="step-chat">
+      <div class="pill wait" id="step-chat-pill">LOCKED</div>
+      <div class="body">
+        <strong>jelly group chat</strong>
+        <span>once you're confirmed in NYC, the current group chat link appears below. paste/edit yours in the wiki section.</span>
+        <div class="reveal" id="chat-reveal">
+          <em style="font-family:var(--mono);font-size:12px;color:var(--ink-mute);font-style:italic">no link yet — paste one in the wiki below to seed it.</em>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 4. WIKI ────────────── -->
+<section class="stack-block" id="wiki">
+  <span class="label">// THE WIKI · ANYONE CAN EDIT</span>
+  <h2>edit this <em>page</em>.</h2>
+  <p>paste a jelly link. update the meeting spot. add a note for newcomers. every edit is logged below with a timestamp. don't be a jerk — this is for everyone.</p>
+  <p class="tight" style="font-size:13px;color:var(--ink-mute)"><strong style="color:var(--accent)">how sync works:</strong> edits save to <code>localStorage</code> and to the URL hash so you can share the link and others see your edits. for a real shared backend, ping <a href="#contact">@iqram</a>.</p>
+
+  <div class="wiki-grid">
+    <div class="wiki-row">
+      <div class="key">jelly group link</div>
+      <div class="val empty" id="wiki-chat-val">click edit to paste a jelly.cc / chat link</div>
+      <div class="act"><button data-edit="chat" type="button">edit</button></div>
+    </div>
+    <div class="wiki-row">
+      <div class="key">meeting spot</div>
+      <div class="val empty" id="wiki-spot-val">tbd — first editor pins the corner</div>
+      <div class="act"><button data-edit="spot" type="button">edit</button></div>
+    </div>
+    <div class="wiki-row">
+      <div class="key">date / time</div>
+      <div class="val empty" id="wiki-when-val">next week, next morning — set the day &amp; time</div>
+      <div class="act"><button data-edit="when" type="button">edit</button></div>
+    </div>
+    <div class="wiki-row">
+      <div class="key">pace</div>
+      <div class="val" id="wiki-pace-val">whatever yours is. 1:66 is a flex, not a requirement.</div>
+      <div class="act"><button data-edit="pace" type="button">edit</button></div>
+    </div>
+    <div class="wiki-row">
+      <div class="key">note for newcomers</div>
+      <div class="val empty" id="wiki-note-val">add a tip — water? bathroom? coffee after?</div>
+      <div class="act"><button data-edit="note" type="button">edit</button></div>
+    </div>
+  </div>
+
+  <div class="edit-log" id="edit-log">
+    <h3>// edit log</h3>
+    <ol id="edit-log-list">
+      <li class="no-edits">no edits yet. be the first.</li>
+    </ol>
+  </div>
+
+  <h3 style="margin-top:48px;font-family:var(--display);font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:-0.01em">paste a jelly to confirm you're <em style="color:var(--accent);font-style:italic;font-weight:500">in</em>.</h3>
+  <p>drop a jelly link below — anything from <code>jellyjelly.com/watch/...</code>. the host adds you to the group chat once you've posted one. think of it as a soft handshake: <em>i'm a real person, and i'm in.</em></p>
+
+  <div class="jelly-add" id="jelly-add">
+    <input type="url" id="jelly-input" placeholder="https://jellyjelly.com/watch/..." aria-label="Jelly URL">
+    <button id="jelly-add-btn" type="button">&gt;&gt; paste it</button>
+  </div>
+
+  <div class="jelly-roll" id="jelly-roll">
+    <div class="empty" id="jelly-empty">no jellies pasted yet. paste one above to confirm you're real.</div>
+  </div>
+
+  <pre class="ascii-art" aria-hidden="true">
+    .------------------.
+    |   ONE MILE NYC   |
+    |   ============   |
+    |  [_]  one mile   |
+    |  [_]  next AM    |
+    |  [_]  in NYC     |
+    |  [_]  show up    |
+    '------------------'
+       ||
+      _||_   . . .  ->  ->
+     /    \\
+    /------\\
+  </pre>
+</section>
+
+<!-- ───────────── 5. PHOTO ─────────── -->
+<section class="image-stack">
+  <img src="assets/park.jpg" alt="Wide NYC park path at dawn, empty, warm orange sunrise glow" loading="lazy">
+</section>
+
+<!-- ───────────── 6. PULL QUOTE ───────────── -->
+<section class="pull-quote">
+  <blockquote>just go.</blockquote>
+  <cite>— @iqram, this morning's clip</cite>
+</section>
+
+<!-- ───────────── 7. EVENT ────────── -->
+<section class="stack-block" id="event">
+  <span class="label">// THE RUN</span>
+  <h2>next morning. nyc. <em>one mile</em>.</h2>
+  <p>final spot &amp; start time live in the wiki above and update as people pin them. rough plan: meet at sunrise, run a mile, scatter for coffee. that's the shape of it.</p>
+
+  <dl class="event-facts">
+    <div><dt>distance</dt><dd>1.00 mi<small>~1.6 km · ~10 city blocks</small></dd></div>
+    <div><dt>cost</dt><dd>$0<small>no signup, no bibs</small></dd></div>
+    <div><dt>required</dt><dd>NYC + Jelly<small>location confirm + group chat</small></dd></div>
+  </dl>
+</section>
+
+<section class="image-stack">
+  <img src="assets/detail.jpg" alt="Macro shot of running shoe lace being tied" loading="lazy">
+</section>
+
+<!-- ───────────── 8. CTA BAND ──────── -->
+<section class="stack-block" style="text-align:center;background:var(--ink0);color:var(--bg0);border-bottom:2px solid var(--accent)">
+  <span class="label" style="color:var(--accent)">// END</span>
+  <h2 style="color:var(--bg0)">see you out <em>there</em>.</h2>
+  <p style="color:#bdbdb9;margin:18px auto 28px;text-align:center">confirm location → grab the chat link → run a mile.</p>
+  <a href="#confirm" class="btn btn-primary" style="background:var(--accent);color:var(--ink0);border-color:var(--accent)">&gt;&gt; start at step 01</a>
+</section>
+
+<!-- ───────────── 9. CONTACT ───────── -->
+<section class="stack-block" id="contact">
+  <span class="label">// ORGANIZER</span>
+  <h2>hosted by <em>@iqram</em>.</h2>
+  <p>questions, edits gone wrong, or someone being weird in the chat — ping the organizer. he's the one who said "just go" on a jelly this morning, so blame him.</p>
+  <p class="tight"><a href="https://jellyjelly.com/iqram" target="_blank" rel="noopener">→ jellyjelly.com/iqram</a></p>
+</section>
+
+<footer>
+  <span>One Mile NYC · made for @iqram · 2026</span>
+  <div class="last-edit">last edited <b id="last-edit-stamp">— never —</b></div>
+  <div class="links">
+    <a href="#manifesto">idea</a>
+    <a href="#how">how</a>
+    <a href="#wiki">wiki</a>
+    <a href="#event">run</a>
+    <a href="#contact">contact</a>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener"
+   style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.85);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#a09c93;font:11px/1 'Inter',sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999">
+  <img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span>
+</a>
+
+<script>
+(function(){
+  // ── State + storage ─────────────────────────────────
+  const KEYS = ['chat','spot','when','pace','note'];
+  const LABELS = {chat:'jelly group link', spot:'meeting spot', when:'date / time', pace:'pace', note:'note for newcomers'};
+  const PLACEHOLDERS = {
+    chat:'click edit to paste a jelly.cc / chat link',
+    spot:'tbd — first editor pins the corner',
+    when:'next week, next morning — set the day & time',
+    pace:'whatever yours is. 1:66 is a flex, not a requirement.',
+    note:'add a tip — water? bathroom? coffee after?'
+  };
+  const DEFAULT_NOT_EMPTY = new Set(['pace']); // "pace" has real default copy
+  const STORE = 'oneMileNYC.v1';
+  const LOG_STORE = 'oneMileNYC.log.v1';
+  const JELLY_STORE = 'oneMileNYC.jelly.v1';
+
+  // Hash-encoded share state: #s=<base64-json>
+  function readHashState(){
+    const m = location.hash.match(/[#&]s=([^&]+)/);
+    if(!m) return null;
+    try { return JSON.parse(atob(decodeURIComponent(m[1]))); } catch(e){ return null; }
+  }
+  function writeHashState(state){
+    const enc = encodeURIComponent(btoa(JSON.stringify(state)));
+    const others = location.hash.replace(/(^#?|&)s=[^&]*/,'').replace(/^&/,'').replace(/^#?/,'');
+    location.hash = (others ? others + '&' : '') + 's=' + enc;
+  }
+  function loadState(){
+    const local = JSON.parse(localStorage.getItem(STORE) || '{}');
+    const hash = readHashState() || {};
+    return Object.assign({}, local, hash);
+  }
+  function saveState(s){
+    localStorage.setItem(STORE, JSON.stringify(s));
+    writeHashState(s);
+  }
+  function loadLog(){ return JSON.parse(localStorage.getItem(LOG_STORE) || '[]'); }
+  function saveLog(l){ localStorage.setItem(LOG_STORE, JSON.stringify(l.slice(-50))); }
+  function loadJellies(){
+    const local = JSON.parse(localStorage.getItem(JELLY_STORE) || '[]');
+    const hash = readHashState();
+    if(hash && Array.isArray(hash._j)) {
+      // merge
+      const seen = new Set(local.map(x=>x.url));
+      hash._j.forEach(j=>{ if(!seen.has(j.url)){ local.push(j); seen.add(j.url); } });
+    }
+    return local;
+  }
+  function saveJellies(arr){
+    localStorage.setItem(JELLY_STORE, JSON.stringify(arr.slice(-30)));
+    const s = loadState();
+    s._j = arr.slice(-10);
+    saveState(s);
+  }
+
+  // ── Render wiki ──────────────────────────────────────
+  function isLink(s){ return /^https?:\/\//i.test((s||'').trim()); }
+  function escapeHTML(s){ return (s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  function renderWiki(){
+    const s = loadState();
+    KEYS.forEach(k=>{
+      const el = document.getElementById('wiki-' + k + '-val');
+      if(!el) return;
+      const v = (s[k] || '').trim();
+      if(!v && !DEFAULT_NOT_EMPTY.has(k)){
+        el.classList.add('empty');
+        el.textContent = PLACEHOLDERS[k];
+      } else if(!v && DEFAULT_NOT_EMPTY.has(k)) {
+        el.classList.remove('empty');
+        el.textContent = PLACEHOLDERS[k];
+      } else {
+        el.classList.remove('empty');
+        if(isLink(v)){
+          el.innerHTML = '<a href="'+escapeHTML(v)+'" target="_blank" rel="noopener">'+escapeHTML(v)+'</a>';
+        } else {
+          el.textContent = v;
+        }
+      }
+    });
+
+    // Step 02 reveal
+    const reveal = document.getElementById('chat-reveal');
+    const chatPill = document.getElementById('step-chat-pill');
+    const link = (s.chat || '').trim();
+    const geoOK = sessionStorage.getItem('oneMileNYC.geo') === 'ok';
+    if(link && geoOK){
+      reveal.innerHTML = '<a href="'+escapeHTML(link)+'" target="_blank" rel="noopener">→ '+escapeHTML(link)+'</a><div class="hint">tap to join. say hi.</div>';
+      chatPill.textContent = 'OPEN'; chatPill.className = 'pill ok';
+    } else if(link && !geoOK) {
+      reveal.innerHTML = '<em style="font-family:var(--mono);font-size:12px;color:var(--ink-mute);font-style:italic">link is set — confirm NYC above to unlock.</em>';
+      chatPill.textContent = 'LOCKED'; chatPill.className = 'pill wait';
+    } else if(!link && geoOK) {
+      reveal.innerHTML = '<em style="font-family:var(--mono);font-size:12px;color:var(--ink-mute);font-style:italic">no link yet — paste one in the wiki below to seed it.</em>';
+      chatPill.textContent = 'WAITING'; chatPill.className = 'pill wait';
+    } else {
+      reveal.innerHTML = '<em style="font-family:var(--mono);font-size:12px;color:var(--ink-mute);font-style:italic">no link yet — paste one in the wiki below to seed it.</em>';
+      chatPill.textContent = 'LOCKED'; chatPill.className = 'pill wait';
+    }
+  }
+
+  function renderLog(){
+    const log = loadLog();
+    const list = document.getElementById('edit-log-list');
+    if(!log.length){
+      list.innerHTML = '<li class="no-edits">no edits yet. be the first.</li>';
+      document.getElementById('last-edit-stamp').innerHTML = '— never —';
+      return;
+    }
+    list.innerHTML = log.slice().reverse().map(e=>{
+      const dt = new Date(e.t);
+      const stamp = dt.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+      return '<li><time>'+escapeHTML(stamp)+'</time><span><b style="color:var(--ink0);font-weight:600">'+escapeHTML(LABELS[e.k]||e.k)+'</b> → '+escapeHTML((e.v||'').slice(0,120))+'</span></li>';
+    }).join('');
+    const last = log[log.length-1];
+    if(last){
+      document.getElementById('last-edit-stamp').innerHTML = '<b>'+escapeHTML(LABELS[last.k]||last.k)+'</b> — '+ new Date(last.t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+    }
+  }
+
+  function renderJellies(){
+    const arr = loadJellies();
+    const roll = document.getElementById('jelly-roll');
+    const empty = document.getElementById('jelly-empty');
+    const existing = roll.querySelectorAll('.row');
+    existing.forEach(r=>r.remove());
+    if(!arr.length){ empty.style.display='block'; return; }
+    empty.style.display='none';
+    arr.slice().reverse().forEach((j,idx)=>{
+      const row = document.createElement('div');
+      row.className = 'row';
+      const n = String(arr.length - idx).padStart(2,'0');
+      const dt = new Date(j.t);
+      const stamp = dt.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+      row.innerHTML = '<span class="num">[' + n + ']</span><span class="lnk"><a href="'+escapeHTML(j.url)+'" target="_blank" rel="noopener">'+escapeHTML(j.url)+'</a></span><span class="when">'+escapeHTML(stamp)+'</span>';
+      roll.appendChild(row);
+    });
+  }
+
+  // ── Edit handlers ────────────────────────────────────
+  document.querySelectorAll('button[data-edit]').forEach(btn=>{
+    btn.addEventListener('click', function(){
+      const k = this.getAttribute('data-edit');
+      const cur = (loadState()[k] || '').trim();
+      const v = prompt('edit "' + LABELS[k] + '"\n\n(paste a URL, address, time, or note):', cur);
+      if(v === null) return;
+      const trimmed = v.trim();
+      const s = loadState();
+      s[k] = trimmed;
+      saveState(s);
+      const log = loadLog();
+      log.push({t: Date.now(), k: k, v: trimmed});
+      saveLog(log);
+      renderWiki();
+      renderLog();
+    });
+  });
+
+  document.getElementById('banner-edit-btn').addEventListener('click', function(){
+    const wiki = document.getElementById('wiki');
+    if(wiki) wiki.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  // ── Geolocation confirm ──────────────────────────────
+  function setGeo(state){
+    const pill = document.getElementById('step-geo-pill');
+    if(state==='ok'){
+      pill.textContent='IN NYC'; pill.className='pill ok';
+      sessionStorage.setItem('oneMileNYC.geo','ok');
+    } else if(state==='out'){
+      pill.textContent='NOT NYC'; pill.className='pill fail';
+      sessionStorage.setItem('oneMileNYC.geo','out');
+    } else if(state==='self'){
+      pill.textContent='SELF-SAID'; pill.className='pill ok';
+      sessionStorage.setItem('oneMileNYC.geo','ok');
+    } else {
+      pill.textContent='PENDING'; pill.className='pill wait';
+    }
+    renderWiki();
+  }
+
+  document.getElementById('geo-btn').addEventListener('click', function(){
+    if(!navigator.geolocation){
+      alert('your browser blocks geolocation. tap "i\\'m in nyc — trust me" instead.');
+      return;
+    }
+    this.textContent = '... checking ...';
+    this.disabled = true;
+    var btn = this;
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat = pos.coords.latitude, lon = pos.coords.longitude;
+      // Rough five-borough box
+      var inNYC = (lat>=40.49 && lat<=40.92 && lon>=-74.27 && lon<=-73.68);
+      btn.textContent = '>> check my location';
+      btn.disabled = false;
+      setGeo(inNYC ? 'ok' : 'out');
+    }, function(err){
+      btn.textContent = '>> check my location';
+      btn.disabled = false;
+      alert('couldn\\'t get location ('+err.message+'). tap "i\\'m in nyc — trust me" if you\\'re here.');
+    }, {timeout: 12000, enableHighAccuracy: false, maximumAge: 60000});
+  });
+
+  document.getElementById('self-attest-btn').addEventListener('click', function(){
+    setGeo('self');
+  });
+
+  // ── Jelly paste ──────────────────────────────────────
+  function isJellyish(u){ return /jelly/i.test(u) || /^https?:\/\//i.test(u); }
+  document.getElementById('jelly-add-btn').addEventListener('click', function(){
+    var inp = document.getElementById('jelly-input');
+    var v = (inp.value || '').trim();
+    if(!v){ inp.focus(); return; }
+    if(!isJellyish(v)){
+      alert('paste a full url that looks like a jelly link.');
+      return;
+    }
+    var arr = loadJellies();
+    arr.push({t: Date.now(), url: v});
+    saveJellies(arr);
+    var log = loadLog();
+    log.push({t: Date.now(), k: 'jelly', v: v});
+    saveLog(log);
+    inp.value = '';
+    renderJellies();
+    renderLog();
+  });
+  document.getElementById('jelly-input').addEventListener('keydown', function(e){
+    if(e.key==='Enter'){ e.preventDefault(); document.getElementById('jelly-add-btn').click(); }
+  });
+
+  // ── Initial paint ────────────────────────────────────
+  if(sessionStorage.getItem('oneMileNYC.geo')==='ok'){ setGeo('ok'); }
+  else if(sessionStorage.getItem('oneMileNYC.geo')==='out'){ setGeo('out'); }
+  else { setGeo('pending'); }
+
+  renderWiki();
+  renderLog();
+  renderJellies();
+
+  // Stash log entry tags for who-pasted-what extension later
+})();
+</script>
+
+</body>
+</html>
